@@ -1,57 +1,69 @@
-# Import the Node class you created in node.py
 from node import Node
 
-# Implement your Stack class here
 class Stack:
-    pass # delete this line
+    def __init__(self):
+        self.top = None
 
-def run_undo_redo():
-    # Create instances of the Stack class for undo and redo
-    
+    def push(self, value):
+        new_node = Node(value)
+        new_node.next = self.top
+        self.top = new_node
 
-    while True:
-        print("\n--- Undo/Redo Manager ---")
-        print("1. Perform action")
-        print("2. Undo")
-        print("3. Redo")
-        print("4. View Undo Stack")
-        print("5. View Redo Stack")
-        print("6. Exit")
-        choice = input("Select an option: ")
+    def pop(self):
+        if not self.top:
+            return None
+        removed_value = self.top.value
+        self.top = self.top.next
+        return removed_value
 
-        if choice == "1":
-            action = input("Describe the action (e.g., Insert 'a'): ")
-            # Push the action onto the undo stack and clear the redo stack
+    def peek(self):
+        return self.top.value if self.top else None
 
+    def print_stack(self):
+        current = self.top
+        print("Stack contents:")
+        while current:
+            print("-", current.value)
+            current = current.next
 
-            print(f"Action performed: {action}")
-        elif choice == "2":
-            # Pop an action from the undo stack and push it onto the redo stack
-            pass # delete this line
-            
+# --- Undo/Redo System CLI ---
+undo_stack = Stack()
+redo_stack = Stack()
 
-        elif choice == "3":
-            # Pop an action from the redo stack and push it onto the undo stack
-            pass # delete this line
+while True:
+    print("\n--- Undo/Redo Manager ---")
+    print("1. Perform action")
+    print("2. Undo")
+    print("3. Redo")
+    print("4. View Undo Stack")
+    print("5. View Redo Stack")
+    print("6. Exit")
+    choice = input("Select an option: ")
 
-
-        elif choice == "4":
-            # Print the undo stack
-            print("\nUndo Stack:")
-            
-            
-
-        elif choice == "5":
-            # Print the redo stack
-            print("\nRedo Stack:")
-            
-            
-            
-        elif choice == "6":
-            print("Exiting Undo/Redo Manager.")
-            break
+    if choice == "1":
+        action = input("Describe the action (e.g., Insert 'a'): ")
+        undo_stack.push(action)
+        redo_stack = Stack()  # clear redo stack
+        print("Action performed:", action)
+    elif choice == "2":
+        action = undo_stack.pop()
+        if action:
+            redo_stack.push(action)
+            print("Undid action:", action)
         else:
-            print("Invalid option.")
-
-if __name__ == "__main__":
-    run_undo_redo()
+            print("No actions to undo")
+    elif choice == "3":
+        action = redo_stack.pop()
+        if action:
+            undo_stack.push(action)
+            print("Redid action:", action)
+        else:
+            print("No actions to redo")
+    elif choice == "4":
+        undo_stack.print_stack()
+    elif choice == "5":
+        redo_stack.print_stack()
+    elif choice == "6":
+        break
+    else:
+        print("Invalid choice")

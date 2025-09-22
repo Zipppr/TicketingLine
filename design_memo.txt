@@ -1,0 +1,13 @@
+Design Memo:
+
+1. Why a stack for undo/redo?
+
+A stack is the ideal data structure for an undo/redo system since it is Last-In-First-Out (LIFO) ordered. What this means is that the last operation the user performed is the first to be undone, as users inherently expect undo to work. In the case of redoing operations, in turn, the system must replay the most recent action to be undone first. We can actually maintain the history of operations in a stack without any complicated indexing and additional bookkeeping. Push and pop are constant-time operations, so the whole system remains both efficient and reliable even when there are many user actions. This ensures that both the redo and undo commands are deterministic with the correct order of changes, which is critical in real-time or collaborative editing of text.
+
+2. Why a queue for the help desk?
+
+A queue is the best choice for a help desk ticketing system because it is ordered First-In-First-Out (FIFO). The customers must be serviced in the exact order in which they arrive in order to be equitable and provide an organized workflow. By adding new customers to the rear and servicing them from the front, the queue automatically keeps this order. This design makes it possible for the support team to handle tickets without losing or missing customer requests effectively. O enqueue and dequeue are possible here, which are required for high-traffic help desk applications that require predictable and consistent behavior.
+
+3. Differences from Python lists
+
+While Python lists may be employed as stacks and queues, a Node-based implementation specifically designated is a more accurate representation of stacks' and queues' internal operation. Lists are inefficient for deletions or insertions as they may require shifting elements, which is undesirable with large amounts of data. Our Node-based stacks and queues do allow for O(1) insert and delete operations, though, which is more efficient and more suitable for dynamic data. Additionally, writing these structures from scratch verifies one's clear knowledge of abstract data types and their real-world applications.
